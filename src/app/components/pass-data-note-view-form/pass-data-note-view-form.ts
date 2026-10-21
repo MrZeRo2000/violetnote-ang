@@ -1,14 +1,13 @@
-import {Component, inject, Inject, OnInit} from '@angular/core';
+import {Component, computed, inject, OnInit, Signal} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material/dialog';
 import {MatButtonModule} from '@angular/material/button';
 import {Attribute, PassNote} from '../../models/pass-data';
-import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
+import {ReactiveFormsModule} from '@angular/forms';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {environment} from '../../../environments/environment';
 import {MatIconModule} from '@angular/material/icon';
 import {MatTooltipModule} from '@angular/material/tooltip';
-import {UrlUtils} from '../../utils/url-utils';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {MatDividerModule} from '@angular/material/divider';
 import {TooltipUtils} from '../../utils/tooltip-utils';
@@ -30,31 +29,31 @@ import {TooltipUtils} from '../../utils/tooltip-utils';
   styleUrl: './pass-data-note-view-form.scss'
 })
 export class PassDataNoteViewForm implements OnInit {
-  fb = inject(FormBuilder)
+  private dialogRef = inject(MatDialogRef)
+  private data = inject<PassNote>(MAT_DIALOG_DATA);
 
-  copyToClipboard = TooltipUtils.copyToClipboard
+  attributes: Signal<Attribute[]> = computed(() => {
+    let result = [
+      {name: 'System', value: this.data.system},
+      {name: 'User', value: this.data.user},
+      {name: 'Password', value: this.data.password},
 
-  viewForm = this.fb.group({
-    systemControl: [''],
-    userControl: [''],
-    passwordControl: [''],
-    urlControl: [''],
-    attributesControl: this.fb.control<Attribute[]>([]),
-    infoControl: [''],
+    ];
+
+    if (this.data.url) {
+      result = [...result, {name: 'Url', value: this.data.url!}];
+    }
+
+    if (this.data.attributes && this.data.attributes.length > 0) {
+      result = [...result, ...this.data.attributes];
+    }
+
+    return result;
   })
 
-  constructor(
-    private dialogRef: MatDialogRef<PassDataNoteViewForm>,
-    @Inject(MAT_DIALOG_DATA) private data: PassNote) {
-    this.viewForm.patchValue({
-      systemControl: this.data.system,
-      userControl: this.data.user,
-      passwordControl: this.data.password,
-      urlControl: UrlUtils.getUrl(this.data.url),
-      attributesControl: this.data.attributes,
-      infoControl: this.data.info,
-    })
-  }
+  info: Signal<string | undefined> = computed(() => this.data.info)
+
+  copyToClipboard = TooltipUtils.copyToClipboard
 
   ngOnInit(): void {
     if (environment.autoHidePassNoteDelay) {
