@@ -25,3 +25,16 @@
   display: flex;
   align-self: center;
 }
+
+.trigger-row {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.trigger-row mat-icon {
+  display: block;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}

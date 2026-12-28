@@ -1,4 +1,4 @@
-import {Component, Inject, inject, OnInit, ViewChild} from '@angular/core';
+import {Component, computed, Inject, inject, OnInit, ViewChild} from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialogActions,
@@ -27,6 +27,9 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 import {generatePassword, PasswordComplexity} from '../../utils/password-utils';
 import {Attribute} from '../../models/pass-data';
 import {AttributesForm} from '../attributes-form/attributes-form';
+import {MatSelect, MatSelectTrigger} from '@angular/material/select';
+import {LabelImage, LABEL_ICONS, getIconName} from '../../utils/label-utils';
+import {toSignal} from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-pass-data-note-edit-form',
@@ -52,6 +55,8 @@ import {AttributesForm} from '../attributes-form/attributes-form';
     MatMenuItem,
     MatMenuTrigger,
     AttributesForm,
+    MatSelect,
+    MatSelectTrigger,
   ],
   templateUrl: './pass-data-note-edit-form.html',
   styleUrl: './pass-data-note-edit-form.scss'
@@ -61,6 +66,8 @@ export class PassDataNoteEditForm implements OnInit {
 
   fb = inject(FormBuilder)
   passDataSelectionService = inject(PassDataSelectionService);
+
+  readonly labelIcons = LABEL_ICONS;
 
   selectedCategory = this.passDataSelectionService.firstSelectedCategory()
   systemOptionsData = [... new Set(this.selectedCategory?.noteList.map(v => v.system))].sort()
@@ -73,8 +80,12 @@ export class PassDataNoteEditForm implements OnInit {
     passwordRetypeControl: ['', [Validators.required, this.passwordMatchValidator()]],
     urlControl: [''],
     attributesControl: this.fb.control<Attribute[]>([]),
+    labelControl: '',
     infoControl: [''],
   })
+
+  selectedLabel = toSignal(this.editForm.controls.labelControl.valueChanges)
+  selectedIconName = computed(() => getIconName(this.selectedLabel()))
 
   minLengthTrimmedValidator(minLength: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {

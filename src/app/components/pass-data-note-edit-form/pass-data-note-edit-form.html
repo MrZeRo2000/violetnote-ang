@@ -88,6 +88,36 @@
     </div>
 
     <mat-form-field class="form-control" subscriptSizing="dynamic">
+      <mat-label>Label</mat-label>
+      <mat-select formControlName="labelControl" placeholder="None">
+
+        <mat-select-trigger class="trigger-row">
+          &nbsp;
+          @if(this.selectedIconName(); as iconName) {
+            <mat-icon>
+              {{iconName}}
+            </mat-icon>
+          } @else {
+            None
+          }
+        </mat-select-trigger>
+
+        <mat-option [value]="null">
+          None
+        </mat-option>
+        @for(labelIcon of labelIcons; track labelIcon) {
+          <mat-option [value]=labelIcon.label>
+            <mat-icon>
+            {{ labelIcon.iconName }}
+            </mat-icon>
+          </mat-option>
+        }
+
+      </mat-select>
+
+    </mat-form-field>
+
+    <mat-form-field class="form-control" subscriptSizing="dynamic">
       <mat-label>Info</mat-label>
       <textarea matInput formControlName="infoControl" rows="2"></textarea>
     </mat-form-field>
