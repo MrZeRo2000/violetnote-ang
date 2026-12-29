@@ -10,14 +10,13 @@ export const LABEL_ICONS: LabelImage[] = [
   {label: "QUESTION", iconName: "question_mark"},
 ]
 
+const ICON_BY_LABEL = new Map(
+  LABEL_ICONS.map(({ label, iconName }) => [label, iconName])
+);
+
 export function getIconName(label: string | null | undefined): string | null {
   if (!label) {
     return null
   }
-  const found = LABEL_ICONS.filter(v => v.label === label)
-  if (found.length === 1) {
-    return found[0].iconName
-  } else {
-    return null
-  }
+  return ICON_BY_LABEL.get(label) ?? null;
 }

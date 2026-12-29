@@ -89,10 +89,10 @@
 
     <mat-form-field class="form-control" subscriptSizing="dynamic">
       <mat-label>Label</mat-label>
-      <mat-select formControlName="labelControl" placeholder="None">
+      <mat-select formControlName="labelControl" placeholder="None" canSelectNullableOptions>
 
         <mat-select-trigger class="trigger-row">
-          &nbsp;
+          &nbsp
           @if(this.selectedIconName(); as iconName) {
             <mat-icon>
               {{iconName}}
