@@ -19,9 +19,11 @@ export interface PassNote {
   user: string,
   password: string,
   url?: string,
-  info?: string,
   attributes?: Attribute[],
   label?: string,
+  info?: string,
+  createdDate?: string,
+  modifiedDate?: string
 }
 
 export interface PassCategory {

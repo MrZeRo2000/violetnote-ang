@@ -158,6 +158,7 @@ export class PassDataNoteEditForm implements OnInit {
   onSave(): void {
     console.log(`Attributes recognized: ${JSON.stringify(this.editForm.value.attributesControl)}`);
 
+    const currentDate = (new Date()).toISOString()
     const newItem: PassNote = {
       ... this.item,
       system: this.editForm.value.systemControl!.trim(),
@@ -167,6 +168,8 @@ export class PassDataNoteEditForm implements OnInit {
       attributes: this.editForm.value.attributesControl || [],
       label: this.editForm.value.labelControl || undefined,
       info: this.editForm.value.infoControl?.trim() || undefined,
+      createdDate: this.item ? this.item.createdDate : currentDate,
+      modifiedDate: currentDate
     }
     console.log(`Item to save: ${JSON.stringify(newItem)}`)
     this.dialogRef.close(newItem);
