@@ -28,7 +28,7 @@ import {generatePassword, PasswordComplexity} from '../../utils/password-utils';
 import {Attribute} from '../../models/pass-data';
 import {AttributesForm} from '../attributes-form/attributes-form';
 import {MatSelect, MatSelectTrigger} from '@angular/material/select';
-import {LabelImage, LABEL_ICONS, getIconName} from '../../utils/label-utils';
+import {LABEL_ICONS, getIconName} from '../../utils/label-utils';
 import {toSignal} from '@angular/core/rxjs-interop';
 
 @Component({
@@ -147,6 +147,7 @@ export class PassDataNoteEditForm implements OnInit {
         passwordRetypeControl: item.password,
         urlControl: item.url,
         attributesControl: item.attributes,
+        labelControl: item.label,
         infoControl: item.info,
       })
     } else {
@@ -164,8 +165,10 @@ export class PassDataNoteEditForm implements OnInit {
       password: this.editForm.value.passwordControl!,
       url: this.editForm.value.urlControl?.trim() || undefined,
       attributes: this.editForm.value.attributesControl || [],
+      label: this.editForm.value.labelControl || undefined,
       info: this.editForm.value.infoControl?.trim() || undefined,
     }
+    console.log(`Item to save: ${JSON.stringify(newItem)}`)
     this.dialogRef.close(newItem);
   }
 

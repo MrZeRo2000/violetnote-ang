@@ -50,17 +50,21 @@
     <mat-header-cell *matHeaderCellDef></mat-header-cell>
 
     <mat-cell *matCellDef="let element">
+      @if(element.label) {
+        <mat-icon class="icon">{{ getIconName(element.label) }}</mat-icon>
+      }
+
       @if(passDataModeReadOnly()) {
         <app-copy-user-password-panel
           [user]="element.user"
           [password]="element.password"
         ></app-copy-user-password-panel>
       } @else {
-        <button mat-icon-button color="accent" (click)="onEditClick($event, element)">
+        <button mat-icon-button (click)="onEditClick($event, element)">
           <mat-icon aria-label="Edit">edit</mat-icon>
         </button>
 
-        <button mat-icon-button color="accent" (click)="onDeleteClick($event, element)">
+        <button mat-icon-button (click)="onDeleteClick($event, element)">
           <mat-icon aria-label="Delete">delete</mat-icon>
         </button>
       }

@@ -19,6 +19,7 @@ import {UrlUtils} from '../../utils/url-utils';
 import {PaginatorService} from '../../services/paginator-service';
 import {ScreenService} from '../../services/screen-service';
 import {AsyncPipe} from '@angular/common';
+import {getIconName} from '../../utils/label-utils';
 
 @Component({
   selector: 'app-pass-data-note-list',
@@ -196,4 +197,6 @@ export class PassDataNoteList {
       }
     })
   }
+
+  protected readonly getIconName = getIconName;
 }

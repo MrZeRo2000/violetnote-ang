@@ -1,5 +1,3 @@
-import {AttributesForm} from '../components/attributes-form/attributes-form';
-
 export enum PassDataMode {
   PDM_VIEW,
   PDM_EDIT,
@@ -23,6 +21,7 @@ export interface PassNote {
   url?: string,
   info?: string,
   attributes?: Attribute[],
+  label?: string,
 }
 
 export interface PassCategory {

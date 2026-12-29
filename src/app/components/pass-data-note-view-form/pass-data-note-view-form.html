@@ -5,7 +5,7 @@
       <mat-form-field class="form-control" subscriptSizing="dynamic">
         <mat-label>{{attribute.name}}</mat-label>
         <input type="text" matInput [value]="attribute.value" readonly>
-        <button matSuffix mat-icon-button color="accent">
+        <button matSuffix mat-icon-button>
           <mat-icon
             #tooltip="matTooltip"
             [matTooltip]="`${attribute.name} copied`"
